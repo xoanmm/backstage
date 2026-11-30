@@ -24,7 +24,7 @@ import {
   OPENAPI_IGNORE_FILES,
   OUTPUT_PATH,
 } from '../../../../../lib/openapi/constants';
-import { deduplicateImportsInDirectory } from '../../../../../lib/openapi/dedupe-imports';
+import { organizeImportsInDirectory } from '../../../../../lib/openapi/organize-imports';
 import { targetPaths } from '@backstage/cli-common';
 import {
   getOpenApiGeneratorKey,
@@ -98,8 +98,8 @@ async function generate(
     signal: abortSignal?.signal,
   });
 
-  // Deduplicate imports in generated files
-  deduplicateImportsInDirectory(resolvedOutputDirectory);
+  // Merge duplicate imports and remove unused ones in generated files
+  organizeImportsInDirectory(resolvedOutputDirectory);
 
   fs.removeSync(resolve(resolvedOutputDirectory, '.openapi-generator-ignore'));
   fs.removeSync(resolve(resolvedOutputDirectory, '.gitattributes'));

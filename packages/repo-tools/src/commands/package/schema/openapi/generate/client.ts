@@ -24,7 +24,7 @@ import {
   OPENAPI_IGNORE_FILES,
   OUTPUT_PATH,
 } from '../../../../../lib/openapi/constants';
-import { deduplicateImports } from '../../../../../lib/openapi/dedupe-imports';
+import { deduplicateImportsInDirectory } from '../../../../../lib/openapi/dedupe-imports';
 import { targetPaths } from '@backstage/cli-common';
 import {
   getOpenApiGeneratorKey,
@@ -89,22 +89,17 @@ async function generate(
 
   const parentDirectory = resolve(resolvedOutputDirectory, '..');
 
-  await fs.writeFile(
-    resolve(parentDirectory, 'index.ts'),
-    `//\nexport * from './generated';\n`,
-  );
-
-  await exec(`yarn backstage-cli package lint --fix ${parentDirectory}`, [], {
+  // The leading comment slashes allow the eslint notice plugin to replace them
+  // with the license header, as is the case in the open source Backstage repo.
+  // The generated directory itself is not linted.
+  const indexFile = resolve(parentDirectory, 'index.ts');
+  await fs.writeFile(indexFile, `//\nexport * from './generated';\n`);
+  await exec(`yarn backstage-cli package lint --fix ${indexFile}`, [], {
     signal: abortSignal?.signal,
   });
 
   // Deduplicate imports in generated files
-  const generatedFiles = await fs.readdir(resolvedOutputDirectory);
-  for (const file of generatedFiles) {
-    if (file.endsWith('.ts')) {
-      deduplicateImports(resolve(resolvedOutputDirectory, file));
-    }
-  }
+  deduplicateImportsInDirectory(resolvedOutputDirectory);
 
   fs.removeSync(resolve(resolvedOutputDirectory, '.openapi-generator-ignore'));
   fs.removeSync(resolve(resolvedOutputDirectory, '.gitattributes'));

@@ -166,20 +166,16 @@ function createConfig(dir, extraConfig = {}) {
         },
       },
       {
+        // Generated code is emitted as-is by its generator and is not fixed up
+        // by ESLint, so rules that it can't satisfy are turned off.
         files: ['**/src/**/generated/**/*.ts'],
         rules: {
-          ...tsRules,
           'no-unused-vars': 'off',
-          'unused-imports/no-unused-imports': 'error',
-          'unused-imports/no-unused-vars': [
-            'error',
-            {
-              vars: 'all',
-              varsIgnorePattern: '^_',
-              args: 'none',
-              argsIgnorePattern: '^_',
-            },
-          ],
+          'notice/notice': 'off',
+          'import/newline-after-import': 'off',
+          '@typescript-eslint/no-redeclare': 'off',
+          'unused-imports/no-unused-imports': 'off',
+          'unused-imports/no-unused-vars': 'off',
         },
       },
       {

@@ -15,6 +15,7 @@
  */
 
 import fs from 'node:fs';
+import { join } from 'node:path';
 
 /**
  * Removes duplicate import and export statements from TypeScript/JavaScript files.
@@ -71,4 +72,66 @@ export function deduplicateImports(filePath: string): void {
   }
 
   fs.writeFileSync(filePath, result.join('\n'));
+}
+
+const NAMED_IMPORT =
+  /^import\s*\{([^}]*)\}\s*from\s*(['"][^'"]+['"]);?[ \t]*\n?/gm;
+
+/**
+ * Removes named imports that are never referenced in the rest of the file,
+ * and drops import statements that end up empty. Default and namespace
+ * imports are left untouched.
+ *
+ * @param filePath - Absolute path to the file to clean up
+ */
+export function removeUnusedImports(filePath: string): void {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const body = content.replace(NAMED_IMPORT, '');
+
+  const result = content.replace(NAMED_IMPORT, (statement, names, source) => {
+    const used = (names as string)
+      .split(',')
+      .map(name => name.trim())
+      .filter(Boolean)
+      .filter(name => {
+        const local = name
+          .split(/\s+as\s+/)
+          .pop()!
+          .trim();
+        return new RegExp(
+          `(^|[^\\w$])${local.replace(/\$/g, '\\$')}($|[^\\w$])`,
+        ).test(body);
+      });
+    if (used.length === 0) {
+      return '';
+    }
+    if (
+      used.length === (names as string).split(',').filter(n => n.trim()).length
+    ) {
+      return statement;
+    }
+    return `import { ${used.join(', ')} } from ${source};\n`;
+  });
+
+  if (result !== content) {
+    fs.writeFileSync(filePath, result);
+  }
+}
+
+/**
+ * Removes duplicate and unused imports from every TypeScript file in a
+ * directory, including files in nested directories such as `apis/`.
+ *
+ * @param directory - Absolute path to the directory to process
+ */
+export function deduplicateImportsInDirectory(directory: string): void {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      deduplicateImportsInDirectory(entryPath);
+    } else if (entry.name.endsWith('.ts')) {
+      deduplicateImports(entryPath);
+      removeUnusedImports(entryPath);
+    }
+  }
 }

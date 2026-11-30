@@ -18,13 +18,13 @@ info:
 
 2. Find or create a new plugin to house your new generated client. Currently, we do not support generating an entirely new plugin and instead just generate client files.
 
-3. Add the generated directories to your root `.prettierignore` file:
+3. Add the generated directories to your root `.prettierignore` and `.eslintignore` files:
 
 ```text
 **/src/schema/openapi/generated/**
 ```
 
-Generated code is not formatted with Prettier, so it stays exactly as the generator emits it. Generation still applies ESLint automatic fixes to it. Without this entry, running Prettier across your repository rewrites the generated files, and they no longer match what the generator produces.
+Generated code is neither formatted with Prettier nor fixed with ESLint, so it stays exactly as the generator emits it. Without these entries, running Prettier or ESLint across your repository rewrites or reports on the generated files, and they no longer match what the generator produces.
 
 ### Generating your client
 

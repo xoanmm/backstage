@@ -1,0 +1,204 @@
+{
+  "rsh15": "15.6.6",
+  "rsh16": "16.1.0",
+  "support": [
+    {
+      "lang": "ts",
+      "uses": 1266,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "yaml",
+      "uses": 955,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "tsx",
+      "uses": 539,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "diff",
+      "uses": 439,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "bash",
+      "uses": 248,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "typescript",
+      "uses": 136,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "text",
+      "uses": 119,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "json",
+      "uses": 109,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "sh",
+      "uses": 83,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "shell",
+      "uses": 79,
+      "hljsLightAsync": true,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "js",
+      "uses": 43,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "jsx",
+      "uses": 29,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "dockerfile",
+      "uses": 19,
+      "hljsLightAsync": true,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "markdown",
+      "uses": 14,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "log",
+      "uses": 12,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "javascript",
+      "uses": 9,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "sql",
+      "uses": 5,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "txt",
+      "uses": 4,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "plantuml",
+      "uses": 4,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "md",
+      "uses": 4,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "yml",
+      "uses": 3,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "mermaid",
+      "uses": 3,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "css",
+      "uses": 3,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "shell-session",
+      "uses": 2,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "python",
+      "uses": 2,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "kroki-mermaid",
+      "uses": 2,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "html",
+      "uses": 2,
+      "hljsLightAsync": false,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "docker",
+      "uses": 2,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "plaintext",
+      "uses": 1,
+      "hljsLightAsync": true,
+      "prismAsyncLight": false
+    },
+    {
+      "lang": "java",
+      "uses": 1,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "http",
+      "uses": 1,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "groovy",
+      "uses": 1,
+      "hljsLightAsync": true,
+      "prismAsyncLight": true
+    },
+    {
+      "lang": "bicep",
+      "uses": 1,
+      "hljsLightAsync": false,
+      "prismAsyncLight": true
+    }
+  ]
+}
